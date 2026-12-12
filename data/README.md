@@ -23,3 +23,19 @@ data/brain_mri/
 ├── training/   glioma_tumor 826, meningioma_tumor 822, no_tumor 395, pituitary_tumor 827
 └── testing/    glioma_tumor 100, meningioma_tumor 115, no_tumor 105, pituitary_tumor 74
 ```
+
+## Chest X-Ray Images (Pneumonia) (Assignment 3)
+
+- **Source:** https://www.kaggle.com/datasets/paultimothymooney/chest-xray-pneumonia (Kermany et al., 2018), version 2.
+- **Scripted download (recommended):** run `notebooks/08_cxr_eda.ipynb`. `chest_xray_xai.data.download_dataset()` fetches version 2 with `kagglehub` (no Kaggle token needed for this public dataset) and keeps one copy of the image folders: the archive holds them twice (`chest_xray/` and `chest_xray/chest_xray/`) plus macOS metadata files.
+- **Manual download:** copy the archive's top-level `chest_xray/train`, `val` and `test` folders into `data/chest_xray/`.
+- **Cache:** `data/cache/` holds decoded 224 x 224 images, candidate copy pairs and lung/heart masks; delete it to recompute.
+
+Expected layout (5,856 JPEG images):
+
+```
+data/chest_xray/
+├── train/   NORMAL 1341, PNEUMONIA 3875
+├── val/     NORMAL 8,    PNEUMONIA 8
+└── test/    NORMAL 234,  PNEUMONIA 390
+```

@@ -3,6 +3,7 @@ WQF7009 Explainable Artificial Intelligence assignments:
 
 1. [Assignment 1](#assignment-1-shap-on-stroke-prediction): Using SHAP for Stroke Prediction Model
 2. [Assignment 2](#assignment-2-xai-on-mri-data): XAI on MRI Data (LRP and Grad-CAM)
+3. [Assignment 3](#assignment-3-xai-on-chest-x-rays): XAI on Chest X-Rays (Grad-CAM and LIME)
 
 ## Assignment 1: SHAP on Stroke Prediction
 
@@ -62,6 +63,21 @@ glioma tumor, meningioma tumor, pituitary tumor and no tumor.
    - As a doctor explaining the diagnosis to a patient
    - As a data scientist explaining to a doctor
 
+## Assignment 3: XAI on Chest X-Rays
+
+Dataset: [Chest X-Ray Images (Pneumonia)](https://www.kaggle.com/datasets/paultimothymooney/chest-xray-pneumonia) (kaggle.com)
+
+### Context
+Pediatric chest radiographs labelled Normal or Pneumonia (Kermany et al., 2018). Three image classifiers are
+trained and compared, and their predictions are examined with two XAI methods.
+
+### Tasks
+
+1. Prepare the dataset (`notebooks/08_cxr_eda.ipynb`)
+2. Train and compare VGG16, DenseNet-121 and EfficientNet-B0 (`notebooks/09_cxr_training.ipynb`)
+3. Explain VGG16 with Grad-CAM and judge its reliability (`notebooks/10_gradcam.ipynb`)
+4. Explain the same predictions with LIME and compare the two methods (`notebooks/11_lime.ipynb`)
+
 ## Setup
 
 ```bash
@@ -74,7 +90,8 @@ Download the [Stroke Prediction Dataset](https://www.kaggle.com/fedesoriano/stro
 and place `healthcare-dataset-stroke-data.csv` in `data/`. For Assignment 2, download the
 [Brain Tumor Classification dataset](https://github.com/SartajBhuvaji/Brain-Tumor-Classification-DataSet)
 and place its `Training` and `Testing` folders in `data/brain_mri/` as `training` and `testing`
-(see [data/README.md](data/README.md)).
+(see [data/README.md](data/README.md)). Assignment 3 downloads its dataset in
+`notebooks/08_cxr_eda.ipynb` (`pip install -e ".[cxr]"`).
 
 ## Credits
 

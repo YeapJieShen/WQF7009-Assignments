@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "wqf7009-assignments"
 version = "0.1.0"
-description = "WQF7009 Explainable AI assignments: SHAP on stroke prediction, LRP and Grad-CAM on brain MRI"
+description = "WQF7009 Explainable AI assignments: SHAP on stroke prediction, LRP and Grad-CAM on brain MRI, Grad-CAM and LIME on chest X-rays"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
@@ -26,14 +26,22 @@ interpret = ["interpret>=0.6", "lime>=0.2"]
 counterfactuals = ["dice-ml>=0.11"]
 # 05_lrp.py and the Assignment 2 notebooks (04-06)
 lrp = ["torch>=2.2", "torchvision>=0.17", "captum>=0.7"]
+# Assignment 3 notebooks (08-11): Kaggle download, lung segmentation, LIME
+cxr = [
+    "wqf7009-assignments[lrp]",
+    "kagglehub>=0.3",
+    "lime>=0.2",
+    "scikit-image>=0.22",
+    "torchxrayvision>=1.2",
+]
 # Running notebooks/ (03_deep_shap_mlp.ipynb needs torch)
 notebook = ["ipykernel>=6", "nbconvert>=7", "scipy>=1.11", "torch>=2.2"]
 # Linting and formatting
 dev = ["ruff>=0.6"]
 # Everything above
-all = ["wqf7009-assignments[interpret,counterfactuals,lrp,notebook,dev]"]
+all = ["wqf7009-assignments[interpret,counterfactuals,lrp,cxr,notebook,dev]"]
 
-# Shared helpers for the notebooks: src/stroke_shap
+# Shared helpers for the notebooks: src/stroke_shap, src/brain_mri_xai, src/chest_xray_xai
 [tool.setuptools.packages.find]
 where = ["src"]
 
